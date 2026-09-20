@@ -55,7 +55,9 @@ export async function processTryOn(payload) {
     if (payload.garmentName) formData.append('garmentName', payload.garmentName);
     if (payload.category) formData.append('category', payload.category);
 
-    const response = await fetch(`${API_BASE_URL}/try-on`, {
+    const tryOnEndpoint = `${API_BASE_URL.replace(/\/api\/?$/, '')}/api/try-on`;
+
+    const response = await fetch(tryOnEndpoint, {
       method: 'POST',
       body: formData
     });
