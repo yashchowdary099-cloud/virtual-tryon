@@ -1,22 +1,19 @@
 // FILE: frontend/src/pages/Checkout.jsx
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Trash2, ShieldCheck, CreditCard, QrCode, CheckCircle2, ArrowRight, Truck, Receipt, Sparkles } from 'lucide-react';
 import ProgressStepper from '../components/ProgressStepper';
 import { useTryOn } from '../context/TryOnContext';
 import { processCheckout } from '../api';
-import { useAuth } from '../context/AuthContext';
 
 export default function Checkout() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { cart, removeFromCart, clearCart, setActiveStep } = useTryOn();
-  const { isAuthenticated, user } = useAuth();
 
   const [customer, setCustomer] = useState({
-    fullName: user ? user.name : 'Yash Chaudhari',
-    phone: user?.phoneNumber ? `+91 ${user.phoneNumber}` : '+91 98765 43210',
+    fullName: 'Yash Chaudhari',
+    phone: '+91 98765 43210',
     address: '102 Tech Park View, Koramangala',
     city: 'Bengaluru',
     state: 'Karnataka',
@@ -29,12 +26,8 @@ export default function Checkout() {
   const [orderConfirmation, setOrderConfirmation] = useState(null);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
-    }
     setActiveStep(5);
-  }, [isAuthenticated, navigate, location]);
+  }, []);
 
   // Calculate totals
   const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);

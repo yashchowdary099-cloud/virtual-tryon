@@ -154,7 +154,7 @@ async function runIdmVtonTryOn({ humanImageInput, garmentImageInput, category = 
     client = await Client.connect('yisol/IDM-VTON', { token: hfToken });
     console.log('[HF IDM-VTON] Connected successfully. Invoking /tryon endpoint...');
 
-    const result = await client.predict('/tryon', {
+    const predictPromise = client.predict('/tryon', {
       dict: {
         background: handle_file(personFilePath),
         layers: [],
@@ -168,28 +168,63 @@ async function runIdmVtonTryOn({ humanImageInput, garmentImageInput, category = 
       seed: 42
     });
 
-    console.log('[HF IDM-VTON] Prediction response received.');
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('Hugging Face model prediction timed out after 90 seconds.')), 90000)
+    );
+
+    const result = await Promise.race([predictPromise, timeoutPromise]);
+    console.log('[HF IDM-VTON] Prediction response received. Output type:', typeof result?.data?.[0]);
 
     // Parse returned image URL from result payload
     const outputData = result?.data;
-    let finalImageUrl = null;
+    let hfImageUrl = null;
 
     if (Array.isArray(outputData) && outputData[0]) {
       const firstItem = outputData[0];
       if (typeof firstItem === 'string') {
-        finalImageUrl = firstItem;
+        hfImageUrl = firstItem;
       } else if (firstItem && typeof firstItem === 'object' && firstItem.url) {
-        finalImageUrl = firstItem.url;
+        hfImageUrl = firstItem.url;
       }
     }
 
-    if (!finalImageUrl) {
+    if (!hfImageUrl) {
       console.error('[HF IDM-VTON Output Malformed]', JSON.stringify(result));
       throw new Error('Hugging Face IDM-VTON Space returned an empty or invalid image response.');
     }
 
-    console.log(`[HF IDM-VTON Success] Generated Result Image URL: ${finalImageUrl}`);
-    return finalImageUrl;
+    console.log(`[HF IDM-VTON] Raw image URL from HF: ${hfImageUrl.substring(0, 50)}... Downloading safely...`);
+
+    // Safely download the resulting HF image instead of passing HF's transient URL
+    const abortController = new AbortController();
+    const downloadTimeout = setTimeout(() => abortController.abort(), 20000); // 20s timeout
+    
+    let filename = `result-${Date.now()}-${Math.floor(Math.random() * 1000)}.jpg`;
+    
+    try {
+      const imgRes = await fetch(hfImageUrl, { signal: abortController.signal });
+      clearTimeout(downloadTimeout);
+      
+      if (!imgRes.ok) {
+        throw new Error(`HF Download HTTP ${imgRes.status}`);
+      }
+      
+      const arrayBuffer = await imgRes.arrayBuffer();
+      const rawBuffer = Buffer.from(arrayBuffer);
+      
+      // We can use the preprocessBuffer to optimize it before returning
+      const optimizedBuffer = await preprocessBuffer(rawBuffer);
+      const downloadedFilePath = path.join(uploadDir, filename);
+      fs.writeFileSync(downloadedFilePath, optimizedBuffer);
+      
+      console.log(`[HF IDM-VTON Success] Image downloaded successfully to ${filename}`);
+    } catch (downloadErr) {
+      clearTimeout(downloadTimeout);
+      console.error('[HF Download Error]:', downloadErr.message);
+      throw new Error('Failed to download the generated image from Hugging Face.');
+    }
+
+    return filename; // Return only the filename so route can build the absolute URL
 
   } catch (err) {
     console.error('[HF IDM-VTON Exception]:', err.stack || err.message);
@@ -290,6 +325,13 @@ router.post(
         garmentDes: garmentName || 'stylish outfit'
       });
 
+      // Construct the absolute URL if it is just a filename
+      let finalAccessibleUrl = aiResultImageUrl;
+      if (!aiResultImageUrl.startsWith('http') && !aiResultImageUrl.startsWith('data:')) {
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        finalAccessibleUrl = `${baseUrl}/uploads/${aiResultImageUrl}`;
+      }
+
       // 4. Return Full Result Payload to Frontend
       return res.status(200).json({
         success: true,
@@ -314,30 +356,30 @@ router.post(
         angles: {
           front: {
             title: 'Front View (Hugging Face IDM-VTON - Identity Preserved)',
-            url: aiResultImageUrl,
+            url: finalAccessibleUrl,
             isAiGenerated: true,
             confidence: '98%'
           },
           back: {
             title: 'Back View',
-            url: aiResultImageUrl,
+            url: finalAccessibleUrl,
             isAiGenerated: false,
             confidence: '94%'
           },
           left: {
             title: 'Left Profile',
-            url: aiResultImageUrl,
+            url: finalAccessibleUrl,
             isAiGenerated: false,
             confidence: '92%'
           },
           right: {
             title: 'Right Profile',
-            url: aiResultImageUrl,
+            url: finalAccessibleUrl,
             isAiGenerated: false,
             confidence: '92%'
           }
         },
-        fitSummaryNote: `Virtual try-on completed via Hugging Face IDM-VTON. Image: ${aiResultImageUrl}`
+        fitSummaryNote: `Virtual try-on completed via Hugging Face IDM-VTON. Image: ${finalAccessibleUrl}`
       });
 
     } catch (error) {

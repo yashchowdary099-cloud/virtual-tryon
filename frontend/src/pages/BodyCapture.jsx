@@ -7,15 +7,13 @@ import ProgressStepper from '../components/ProgressStepper';
 import PoseGuideOverlay from '../components/PoseGuideOverlay';
 import CmMeasurementForm from '../components/CmMeasurementForm';
 import { useTryOn } from '../context/TryOnContext';
-import { useAuth } from '../context/AuthContext';
 
 export default function BodyCapture() {
   const navigate = useNavigate();
   const webcamRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  const { user } = useAuth();
-  const { selectedProduct, capturedImages, updateCapturedAngle, userMeasurements, updateUserMeasurements, tagCapturedDataWithUser, setActiveStep } = useTryOn();
+  const { selectedProduct, capturedImages, updateCapturedAngle, userMeasurements, updateUserMeasurements, setActiveStep } = useTryOn();
 
   const [useWebcam, setUseWebcam] = useState(true);
   const [cameraError, setCameraError] = useState(false);
@@ -24,10 +22,7 @@ export default function BodyCapture() {
 
   useEffect(() => {
     setActiveStep(2);
-    if (user?.id) {
-      tagCapturedDataWithUser(user.id);
-    }
-  }, [user]);
+  }, []);
 
   const hasPhoto = Boolean(capturedImages.front);
   const hasGarment = Boolean(selectedProduct && (selectedProduct.image || selectedProduct.overlayImage));
@@ -36,7 +31,7 @@ export default function BodyCapture() {
     if (webcamRef.current) {
       const imageSrc = webcamRef.current.getScreenshot();
       if (imageSrc) {
-        updateCapturedAngle('front', imageSrc, user?.id);
+        updateCapturedAngle('front', imageSrc);
         setValidationError('');
       }
     } else {
@@ -77,7 +72,7 @@ export default function BodyCapture() {
     ctx.fillText('USER PHOTO: FRONT VIEW', 200, 400);
 
     const mockDataUrl = canvas.toDataURL('image/jpeg');
-    updateCapturedAngle('front', mockDataUrl, user?.id);
+    updateCapturedAngle('front', mockDataUrl);
     setValidationError('');
   };
 
@@ -86,7 +81,7 @@ export default function BodyCapture() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        updateCapturedAngle('front', reader.result, user?.id);
+        updateCapturedAngle('front', reader.result);
         setValidationError('');
       };
       reader.readAsDataURL(file);
@@ -106,9 +101,6 @@ export default function BodyCapture() {
       return;
     }
 
-    if (user?.id) {
-      tagCapturedDataWithUser(user.id);
-    }
     navigate('/fitting');
   };
 

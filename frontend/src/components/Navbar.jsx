@@ -1,20 +1,12 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Sparkles, ShoppingBag, Shirt, Layers, User, LogOut, LogIn } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Sparkles, ShoppingBag, Shirt, Layers } from 'lucide-react';
 import { useTryOn } from '../context/TryOnContext';
-import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const { cart } = useTryOn();
-  const { user, signOut } = useAuth();
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-
-  const handleLogout = async () => {
-    await signOut();
-    navigate('/');
-  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#E8E2D5] bg-[#FAF8F5]/90 backdrop-blur-md transition-all">
@@ -63,34 +55,8 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* User Status / Login / Logout & Bag */}
+        {/* Bag */}
         <div className="flex items-center gap-3">
-          
-          {/* User Status / Login / Logout */}
-          {user ? (
-            <div className="flex items-center gap-2">
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#2D2A26] bg-[#F4EFE6] px-3.5 py-2 rounded-full border border-[#E8E2D5] max-w-[180px] truncate" title={user?.email}>
-                <User className="w-3.5 h-3.5 text-[#8C6D3F] shrink-0" />
-                <span className="truncate">{user?.email}</span>
-              </span>
-              <button
-                onClick={handleLogout}
-                title="Log Out"
-                className="p-2.5 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#6E675F] hover:bg-rose-50 hover:text-rose-600 transition-all duration-200 shadow-sm"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white text-xs font-bold shadow-md transition-all duration-200"
-            >
-              <LogIn className="w-3.5 h-3.5 text-[#C59B27]" />
-              <span>Log In</span>
-            </Link>
-          )}
-
           {/* Bag Button */}
           <Link
             to="/checkout"
@@ -104,7 +70,6 @@ export default function Navbar() {
               </span>
             )}
           </Link>
-
         </div>
 
       </div>

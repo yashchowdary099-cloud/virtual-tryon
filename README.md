@@ -1,5 +1,7 @@
 # SFit - AI-Powered 3D Virtual Garment Try-On & Shopping Platform
 
+**Live Demo:** [https://virtual-try-on-liard.vercel.app](https://virtual-try-on-liard.vercel.app)
+
 **SFit** is an AI-powered 3D virtual clothing try-on platform that enables online shoppers to virtually "wear" apparel directly on their own posture photos before buying. It features exact centimeter (CM) body measurements, 4-angle posture try-on results, and an **AI-Powered Shopping Assistant Chatbot**.
 
 ---

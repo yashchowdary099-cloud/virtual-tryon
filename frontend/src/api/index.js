@@ -57,10 +57,20 @@ export async function processTryOn(payload) {
 
     const tryOnEndpoint = `${API_BASE_URL.replace(/\/api\/?$/, '')}/api/try-on`;
 
-    const response = await fetch(tryOnEndpoint, {
-      method: 'POST',
-      body: formData
-    });
+    // Add a timeout to prevent infinite hanging
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 120000); // 2 minutes
+
+    let response;
+    try {
+      response = await fetch(tryOnEndpoint, {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     const responseText = await response.text();
     let data;
@@ -80,6 +90,10 @@ export async function processTryOn(payload) {
 
     return data;
   } catch (error) {
+    if (error.name === 'AbortError') {
+      console.error('API Error (processTryOn): Request timed out');
+      throw new Error('Virtual try-on took too long and timed out. Please try again.');
+    }
     console.error('API Error (processTryOn):', error);
     throw error;
   }
