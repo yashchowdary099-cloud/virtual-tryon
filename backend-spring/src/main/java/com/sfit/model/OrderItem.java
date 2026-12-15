@@ -12,12 +12,15 @@ public class OrderItem {
 
     private String productId;
 
+    @Column(nullable = false)
     private String name;
 
     private String size;
 
+    @Column(nullable = false)
     private Double price;
 
+    @Column(nullable = false)
     private Integer quantity;
 
     @Column(length = 1000)

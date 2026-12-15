@@ -5,7 +5,15 @@ node_modules/
 # Build & Output
 dist/
 build/
+coverage/
+target/
 *.log
+
+# E2E Artifacts
+e2e/node_modules/
+e2e/playwright-report/
+e2e/test-results/
+e2e/.backend.log
 
 # Environment variables
 .env
@@ -15,6 +23,8 @@ build/
 # Backend Uploads
 backend/uploads/*
 !backend/uploads/.gitkeep
+backend-spring/uploads/*
+!backend-spring/uploads/.gitkeep
 
 # IDE & OS
 .vscode/

@@ -80,12 +80,12 @@ export default function FitResult() {
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#8C6D3F] text-xs font-bold uppercase tracking-widest">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#6E5228] text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
               Virtual Fitting Complete
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#E8E2D5] text-[#1A1817] text-xs font-bold shadow-sm">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#8C6D3F]" /> Chest {userMeasurements?.chestCm || 108} cm (Size {selectedSize})
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#6E5228]" /> Chest {userMeasurements?.chestCm || 108} cm (Size {selectedSize})
             </span>
           </div>
 
@@ -99,7 +99,7 @@ export default function FitResult() {
             onClick={() => setShowCmModal(!showCmModal)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#1A1817] border border-[#E8E2D5] hover:bg-[#FAF7F2] text-xs font-bold shadow-sm"
           >
-            <Ruler className="w-4 h-4 text-[#8C6D3F]" /> {showCmModal ? 'Hide CM Form' : '✏️ Recalculate CM Metrics'}
+            <Ruler className="w-4 h-4 text-[#6E5228]" /> {showCmModal ? 'Hide CM Form' : '✏️ Recalculate CM Metrics'}
           </button>
 
           <button
@@ -145,7 +145,7 @@ export default function FitResult() {
                 className="w-16 h-20 object-contain rounded-xl border border-[#E8E2D5] bg-[#FAF7F2] p-1"
               />
               <div>
-                <span className="text-[10px] font-bold uppercase text-[#8C6D3F] tracking-widest">Selected Garment</span>
+                <span className="text-[10px] font-bold uppercase text-[#6E5228] tracking-widest">Selected Garment</span>
                 <h3 className="font-serif text-xl font-bold text-[#1A1817] leading-tight mt-0.5">{fallbackProduct.name}</h3>
                 <p className="text-sm font-extrabold text-[#1A1817] mt-1">₹{fallbackProduct.price?.toLocaleString('en-IN')}</p>
                 <p className="text-xs text-[#6E675F]">{fallbackProduct.fabric}</p>
@@ -156,10 +156,10 @@ export default function FitResult() {
             <div className="mb-6">
               <div className="flex items-center justify-between text-xs font-bold mb-3">
                 <span className="text-[#1A1817] flex items-center gap-1.5">
-                  <Ruler className="w-4 h-4 text-[#8C6D3F]" />
+                  <Ruler className="w-4 h-4 text-[#6E5228]" />
                   Calculated Size ({userMeasurements?.chestCm || 108} cm Chest)
                 </span>
-                <span className="text-[#8C6D3F] bg-[#F4EFE6] px-2.5 py-0.5 rounded-full border border-[#E8E2D5] font-bold text-[11px]">
+                <span className="text-[#6E5228] bg-[#F4EFE6] px-2.5 py-0.5 rounded-full border border-[#E8E2D5] font-bold text-[11px]">
                   {currentFitData.category} ({currentFitData.score}%)
                 </span>
               </div>
@@ -172,6 +172,8 @@ export default function FitResult() {
                   return (
                     <button
                       key={sz}
+                      type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleSizeChange(sz)}
                       className={`relative py-3 rounded-xl font-extrabold text-sm border transition-all duration-200 ${
                         isSelected
@@ -181,7 +183,7 @@ export default function FitResult() {
                     >
                       {sz}
                       {isCalculatedSize && (
-                        <span className="absolute -top-2 -right-1 bg-[#C59B27] text-white text-[9px] font-black px-1.5 rounded-full border border-white">
+                        <span className="absolute -top-2 -right-1 bg-[#C59B27] text-[#1A1817] text-[9px] font-black px-1.5 rounded-full border border-white">
                           {userMeasurements?.chestCm || 108}cm
                         </span>
                       )}
@@ -195,7 +197,7 @@ export default function FitResult() {
             <div className="mb-6 space-y-2 bg-[#FAF7F2] p-4 rounded-2xl border border-[#E8E2D5] text-xs">
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-[#E8E2D5]">
                 <h4 className="font-bold text-[#1A1817] uppercase tracking-wider text-[11px]">CM Measurements Breakdown</h4>
-                <span className="text-[#8C6D3F] font-bold">{currentFitData.label}</span>
+                <span className="text-[#6E5228] font-bold">{currentFitData.label}</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="flex justify-between p-2 rounded-xl bg-white text-[#6E675F] border border-[#E8E2D5]">

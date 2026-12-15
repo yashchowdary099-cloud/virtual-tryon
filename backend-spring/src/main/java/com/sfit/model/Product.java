@@ -1,11 +1,18 @@
 package com.sfit.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.BatchSize;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "products")
+@Table(
+    name = "products",
+    indexes = {
+        @Index(name = "idx_products_category", columnList = "category"),
+        @Index(name = "idx_products_gender", columnList = "gender")
+    }
+)
 public class Product {
 
     @Id
@@ -21,6 +28,7 @@ public class Product {
 
     private String category;
 
+    @Column(nullable = false)
     private Double price;
 
     private Double mrp;
@@ -39,11 +47,13 @@ public class Product {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_colors", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "color")
+    @BatchSize(size = 50)
     private List<String> colors = new ArrayList<>();
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_sizes", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "size_name")
+    @BatchSize(size = 50)
     private List<String> sizes = new ArrayList<>();
 
     @Column(length = 1000)
@@ -57,6 +67,7 @@ public class Product {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "product_tags", joinColumns = @JoinColumn(name = "product_id"))
     @Column(name = "tag")
+    @BatchSize(size = 50)
     private List<String> tags = new ArrayList<>();
 
     public Product() {}

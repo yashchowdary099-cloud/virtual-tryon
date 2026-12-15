@@ -5,13 +5,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "orders")
+@Table(
+    name = "orders",
+    indexes = {
+        @Index(name = "idx_orders_user_id", columnList = "userId")
+    }
+)
 public class Order {
 
     @Id
     @Column(nullable = false, unique = true)
     private String orderId;
 
+    @Column(nullable = false)
+    private String userId;
+
+    @Column(nullable = false)
     private String status;
 
     private String timestamp;
@@ -38,6 +47,7 @@ public class Order {
 
     private Double shippingCharge;
 
+    @Column(nullable = false)
     private Double grandTotal;
 
     private String deliveryEstimate;
@@ -48,8 +58,9 @@ public class Order {
 
     public Order() {}
 
-    public Order(String orderId, String status, String timestamp, String customerName, String customerPhone, String customerCity, String customerPincode, String paymentMethod, String upiId, Double subtotal, Double totalGst, Double cgst, Double sgst, Double shippingCharge, Double grandTotal, String deliveryEstimate, List<OrderItem> items) {
+    public Order(String orderId, String userId, String status, String timestamp, String customerName, String customerPhone, String customerCity, String customerPincode, String paymentMethod, String upiId, Double subtotal, Double totalGst, Double cgst, Double sgst, Double shippingCharge, Double grandTotal, String deliveryEstimate, List<OrderItem> items) {
         this.orderId = orderId;
+        this.userId = userId;
         this.status = status;
         this.timestamp = timestamp;
         this.customerName = customerName;
@@ -74,6 +85,7 @@ public class Order {
 
     public static class Builder {
         private String orderId;
+        private String userId;
         private String status;
         private String timestamp;
         private String customerName;
@@ -92,6 +104,7 @@ public class Order {
         private List<OrderItem> items = new ArrayList<>();
 
         public Builder orderId(String id) { this.orderId = id; return this; }
+        public Builder userId(String userId) { this.userId = userId; return this; }
         public Builder status(String s) { this.status = s; return this; }
         public Builder timestamp(String t) { this.timestamp = t; return this; }
         public Builder customerName(String n) { this.customerName = n; return this; }
@@ -110,12 +123,14 @@ public class Order {
         public Builder items(List<OrderItem> items) { this.items = items; return this; }
 
         public Order build() {
-            return new Order(orderId, status, timestamp, customerName, customerPhone, customerCity, customerPincode, paymentMethod, upiId, subtotal, totalGst, cgst, sgst, shippingCharge, grandTotal, deliveryEstimate, items);
+            return new Order(orderId, userId, status, timestamp, customerName, customerPhone, customerCity, customerPincode, paymentMethod, upiId, subtotal, totalGst, cgst, sgst, shippingCharge, grandTotal, deliveryEstimate, items);
         }
     }
 
     public String getOrderId() { return orderId; }
     public void setOrderId(String orderId) { this.orderId = orderId; }
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
     public String getTimestamp() { return timestamp; }

@@ -31,7 +31,7 @@ export default function Header() {
           {user ? (
             <div className="flex items-center gap-3">
               <span className="text-xs font-semibold text-[#1A1817] flex items-center gap-1.5 bg-[#F4EFE6] px-3.5 py-1.5 rounded-full border border-[#E8E2D5]">
-                <User className="w-3.5 h-3.5 text-[#8C6D3F]" />
+                <User className="w-3.5 h-3.5 text-[#6E5228]" />
                 {user.email}
               </span>
               <button

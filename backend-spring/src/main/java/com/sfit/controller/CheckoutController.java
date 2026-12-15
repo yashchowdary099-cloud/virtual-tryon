@@ -2,10 +2,12 @@ package com.sfit.controller;
 
 import com.sfit.dto.checkout.CheckoutRequest;
 import com.sfit.dto.checkout.CheckoutResponse;
+import com.sfit.security.AuthenticatedUser;
 import com.sfit.service.CheckoutService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,8 +24,10 @@ public class CheckoutController {
     }
 
     @PostMapping
-    public ResponseEntity<CheckoutResponse> processCheckout(@Valid @RequestBody CheckoutRequest request) {
-        CheckoutResponse response = checkoutService.processCheckout(request);
+    public ResponseEntity<CheckoutResponse> processCheckout(
+            @Valid @RequestBody CheckoutRequest request,
+            @AuthenticationPrincipal AuthenticatedUser authUser) {
+        CheckoutResponse response = checkoutService.processCheckout(request, authUser.userId());
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

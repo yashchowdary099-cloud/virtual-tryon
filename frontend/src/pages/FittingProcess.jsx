@@ -137,7 +137,7 @@ export default function FittingProcess() {
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#8C6D3F] text-xs font-extrabold uppercase tracking-widest mb-3">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#6E5228] text-xs font-extrabold uppercase tracking-widest mb-3">
           <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
           TrueFit AI Neural Fitting
         </span>
@@ -179,7 +179,7 @@ export default function FittingProcess() {
               </button>
               <button
                 onClick={() => navigate('/')}
-                className="px-4 py-2.5 rounded-full bg-[#F4EFE6] hover:bg-[#E8E2D5] text-[#8C6D3F] text-xs font-bold flex items-center gap-2"
+                className="px-4 py-2.5 rounded-full bg-[#F4EFE6] hover:bg-[#E8E2D5] text-[#6E5228] text-xs font-bold flex items-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" /> Select Garment
               </button>
@@ -199,16 +199,16 @@ export default function FittingProcess() {
                       ? 'bg-[#FAF7F2] border-[#E8E2D5] text-[#2D2A26]'
                       : isCurrent
                       ? 'bg-white border-[#1A1817] ring-1 ring-[#1A1817]/20 text-[#1A1817] shadow-sm'
-                      : 'bg-[#FAF8F5]/60 border-[#E8E2D5] text-[#9E968B]'
+                      : 'bg-[#FAF8F5]/60 border-[#E8E2D5] text-[#6E675F]'
                   }`}
                 >
                   <div className="mt-0.5">
                     {isDone ? (
-                      <CheckCircle2 className="w-5 h-5 text-[#8C6D3F]" />
+                      <CheckCircle2 className="w-5 h-5 text-[#6E5228]" />
                     ) : isCurrent ? (
                       <Loader2 className="w-5 h-5 text-[#1A1817] animate-spin" />
                     ) : (
-                      <div className="w-5 h-5 rounded-full border border-[#E8E2D5] text-[10px] font-bold flex items-center justify-center text-[#9E968B]">
+                      <div className="w-5 h-5 rounded-full border border-[#E8E2D5] text-[10px] font-bold flex items-center justify-center text-[#6E675F]">
                         {idx + 1}
                       </div>
                     )}

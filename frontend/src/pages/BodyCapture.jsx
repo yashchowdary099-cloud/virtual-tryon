@@ -115,17 +115,18 @@ export default function BodyCapture() {
 
       {/* Validation Error Banner if inputs missing */}
       {validationError && (
-        <div className="bg-[#FFF8F6] border border-[#F5C2B8] p-4 rounded-2xl mb-6 flex items-center justify-between gap-4 text-xs text-[#B85C38] font-medium shadow-sm">
+        <div role="alert" className="bg-[#FFF8F6] border border-[#F5C2B8] p-4 rounded-2xl mb-6 flex items-center justify-between gap-4 text-xs text-[#B85C38] font-medium shadow-sm">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{validationError}</span>
           </div>
           {!hasGarment && (
             <button
+              type="button"
               onClick={() => navigate('/')}
               className="px-4 py-1.5 rounded-full bg-[#1A1817] text-white font-bold text-xs shrink-0 flex items-center gap-1.5"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#C59B27]" /> Select Garment
+              <ShoppingBag className="w-3.5 h-3.5 text-[#C59B27]" aria-hidden="true" /> Select Garment
             </button>
           )}
         </div>
@@ -142,7 +143,7 @@ export default function BodyCapture() {
             />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase text-[#8C6D3F] bg-[#F4EFE6] px-2 py-0.5 rounded border border-[#E8E2D5]">
+                <span className="text-[10px] font-bold uppercase text-[#6E5228] bg-[#F4EFE6] px-2 py-0.5 rounded border border-[#E8E2D5]">
                   {selectedProduct.platform || 'Selected Garment'}
                 </span>
                 <span className="text-xs text-[#6E675F]">Category: {selectedProduct.garmentType || selectedProduct.category || 'Upper Body'}</span>
@@ -152,7 +153,7 @@ export default function BodyCapture() {
           </div>
           <button
             onClick={() => navigate('/')}
-            className="text-xs text-[#1A1817] hover:text-[#8C6D3F] font-bold bg-[#FAF7F2] hover:bg-[#F4EFE6] px-4 py-2 rounded-full border border-[#E8E2D5] transition-all shrink-0"
+            className="text-xs text-[#1A1817] hover:text-[#6E5228] font-bold bg-[#FAF7F2] hover:bg-[#F4EFE6] px-4 py-2 rounded-full border border-[#E8E2D5] transition-all shrink-0"
           >
             Change Link / Garment
           </button>
@@ -160,7 +161,7 @@ export default function BodyCapture() {
       ) : (
         <div className="bg-[#FAF7F2] border border-[#E8E2D5] p-4 rounded-2xl mb-6 flex items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <ShoppingBag className="w-5 h-5 text-[#8C6D3F]" />
+            <ShoppingBag className="w-5 h-5 text-[#6E5228]" />
             <div>
               <h4 className="font-serif text-sm font-bold text-[#1A1817]">No Garment Selected Yet</h4>
               <p className="text-xs text-[#6E675F]">Select clothing from catalog or paste product link before virtual try-on.</p>
@@ -178,13 +179,13 @@ export default function BodyCapture() {
       {/* CM Measurements & Size Header Bar */}
       <div className="bg-white border border-[#E8E2D5] p-4 rounded-2xl mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#E8E2D5] flex items-center justify-center text-[#8C6D3F]">
+          <div className="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#E8E2D5] flex items-center justify-center text-[#6E5228]">
             <Ruler className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h4 className="font-serif text-base font-bold text-[#1A1817]">Body Measurements (CM) & Size Calculator</h4>
-              <span className="bg-[#F4EFE6] text-[#8C6D3F] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#E8E2D5]">
+              <span className="bg-[#F4EFE6] text-[#6E5228] text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#E8E2D5]">
                 Chest {userMeasurements?.chestCm || 108} cm ➔ Size {userMeasurements?.userSize || 'L'}
               </span>
             </div>
@@ -198,7 +199,7 @@ export default function BodyCapture() {
           onClick={() => setShowCmModal(!showCmModal)}
           className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[#1A1817] border border-[#E8E2D5] font-bold text-xs shadow-sm"
         >
-          <Ruler className="w-4 h-4 text-[#8C6D3F]" /> {showCmModal ? 'Hide CM Form' : '✏️ Edit CM Measurements'}
+          <Ruler className="w-4 h-4 text-[#6E5228]" /> {showCmModal ? 'Hide CM Form' : '✏️ Edit CM Measurements'}
         </button>
       </div>
 
@@ -217,7 +218,7 @@ export default function BodyCapture() {
           
           <div className="flex items-center justify-between mb-4">
             <div>
-              <span className="text-[11px] font-bold text-[#8C6D3F] uppercase tracking-widest">
+              <span className="text-[11px] font-bold text-[#6E5228] uppercase tracking-widest">
                 Front View Photo
               </span>
               <h2 className="font-serif text-2xl font-bold text-[#1A1817]">Front View Capture</h2>
@@ -225,20 +226,24 @@ export default function BodyCapture() {
 
             <div className="flex items-center bg-[#FAF7F2] p-1 rounded-full border border-[#E8E2D5] text-xs">
               <button
+                type="button"
+                aria-pressed={useWebcam}
                 onClick={() => setUseWebcam(true)}
                 className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-bold transition-all ${
                   useWebcam ? 'bg-[#1A1817] text-white shadow-sm' : 'text-[#6E675F] hover:text-[#1A1817]'
                 }`}
               >
-                <Camera className="w-3.5 h-3.5" /> Webcam
+                <Camera className="w-3.5 h-3.5" aria-hidden="true" /> Webcam
               </button>
               <button
+                type="button"
+                aria-pressed={!useWebcam}
                 onClick={() => setUseWebcam(false)}
                 className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-bold transition-all ${
                   !useWebcam ? 'bg-[#1A1817] text-white shadow-sm' : 'text-[#6E675F] hover:text-[#1A1817]'
                 }`}
               >
-                <Upload className="w-3.5 h-3.5" /> Upload File
+                <Upload className="w-3.5 h-3.5" aria-hidden="true" /> Upload File
               </button>
             </div>
           </div>
@@ -258,14 +263,18 @@ export default function BodyCapture() {
               </div>
             ) : (
               <div className="text-center p-6 max-w-sm">
-                <ImageIcon className="w-12 h-12 text-[#8C6D3F] mx-auto mb-3 animate-bounce" />
+                <ImageIcon className="w-12 h-12 text-[#6E5228] mx-auto mb-3 animate-bounce" />
                 <h4 className="font-serif text-lg font-bold text-[#1A1817] mb-1">
                   Upload Front View Photo
                 </h4>
                 <p className="text-xs text-[#6E675F] mb-4">
                   Select a clear standing front-facing posture photo.
                 </p>
+                <label htmlFor="body-capture-file" className="sr-only">
+                  Upload front-facing posture photo
+                </label>
                 <input
+                  id="body-capture-file"
                   type="file"
                   ref={fileInputRef}
                   onChange={handleFileUpload}
@@ -273,6 +282,7 @@ export default function BodyCapture() {
                   className="hidden"
                 />
                 <button
+                  type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="px-5 py-2.5 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white font-bold text-xs shadow-sm"
                 >
@@ -285,6 +295,7 @@ export default function BodyCapture() {
           {/* Action Buttons */}
           <div className="mt-5 flex items-center justify-between gap-3">
             <button
+              type="button"
               onClick={createMockPhoto}
               className="px-4 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[#2D2A26] text-xs font-semibold border border-[#E8E2D5]"
             >
@@ -313,7 +324,7 @@ export default function BodyCapture() {
                   <CheckCircle2 className="w-3.5 h-3.5" /> Ready
                 </span>
               ) : (
-                <span className="text-xs text-[#9E968B] bg-[#FAF8F5] px-2.5 py-1 rounded-full border border-[#E8E2D5]">
+                <span className="text-xs text-[#6E675F] bg-[#FAF8F5] px-2.5 py-1 rounded-full border border-[#E8E2D5]">
                   Photo Required
                 </span>
               )}
@@ -323,7 +334,7 @@ export default function BodyCapture() {
               {capturedImages.front ? (
                 <img src={capturedImages.front} alt="Front View" className="w-full h-full object-cover" />
               ) : (
-                <div className="text-center p-4 text-[#9E968B]">
+                <div className="text-center p-4 text-[#6E675F]">
                   <UserCheck className="w-10 h-10 mx-auto mb-2 opacity-50" />
                   <p className="text-xs">No photo captured yet.</p>
                 </div>
@@ -339,7 +350,7 @@ export default function BodyCapture() {
               className={`w-full flex items-center justify-center gap-2 py-4 px-6 rounded-full font-bold text-sm transition-all duration-300 ${
                 hasPhoto && hasGarment
                   ? 'bg-[#1A1817] hover:bg-[#2D2A26] text-white shadow-md active:scale-[0.98]'
-                  : 'bg-[#FAF7F2] text-[#9E968B] cursor-not-allowed border border-[#E8E2D5]'
+                  : 'bg-[#FAF7F2] text-[#6E675F] cursor-not-allowed border border-[#E8E2D5]'
               }`}
             >
               <Sparkles className="w-4 h-4 text-[#C59B27]" />

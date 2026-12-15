@@ -30,11 +30,20 @@ public class ReplicateClientService {
     @Value("${replicate.api.poll-base-url:https://api.replicate.com/v1/predictions/}")
     private String pollBaseUrl;
 
+    @Value("${replicate.api.mock-enabled:false}")
+    private boolean mockEnabled;
+
     public ReplicateClientService(WebClient webClient) {
         this.webClient = webClient;
     }
 
     public String runVirtualTryOn(String humanImageBase64, String garmentImageUrl, String category, String garmentDescription) {
+        if (mockEnabled) {
+            log.info("[SFit Try-On Mock] Mock mode enabled; returning deterministic try-on output.");
+            return garmentImageUrl != null && !garmentImageUrl.isBlank()
+                    ? garmentImageUrl
+                    : "https://pngimg.com/uploads/dress_shirt/dress_shirt_PNG8117.png";
+        }
         log.info("=================== [REPLICATE AI DIAGNOSTIC START] ===================");
         
         // 1. Confirm API Token

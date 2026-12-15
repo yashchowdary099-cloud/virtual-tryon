@@ -1,6 +1,5 @@
 // FILE: frontend/src/api/chatbot.js
-
-const API_BASE_URL = 'http://localhost:5000/api';
+import { API_BASE_URL } from './index';
 
 /**
  * Send a message to SFit AI Assistant Chatbot API using native fetch
@@ -24,8 +23,7 @@ export const sendChatMessage = async ({ message, cart = [], userMeasurements = {
       throw new Error(`HTTP error status: ${response.status}`);
     }
 
-    const data = await response.json();
-    return data;
+    return await response.json();
   } catch (error) {
     console.error('API Error sendChatMessage:', error);
     return {

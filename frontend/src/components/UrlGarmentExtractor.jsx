@@ -167,7 +167,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
       {/* Title & Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 relative z-10">
         <div>
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] text-[#8C6D3F] text-[11px] font-extrabold uppercase tracking-widest mb-3 border border-[#E8E2D5]">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] text-[#6E5228] text-[11px] font-extrabold uppercase tracking-widest mb-3 border border-[#E8E2D5]">
             <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
             Instant Garment Extraction
           </span>
@@ -189,7 +189,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
           }}
           className="self-start sm:self-auto flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[#2D2A26] border border-[#E8E2D5] text-xs font-bold transition-all shadow-sm"
         >
-          <Upload className="w-4 h-4 text-[#8C6D3F]" />
+          <Upload className="w-4 h-4 text-[#6E5228]" />
           {showManualUpload ? 'Use Product Link Input' : 'Manual Garment Upload'}
         </button>
       </div>
@@ -201,8 +201,12 @@ export default function UrlGarmentExtractor({ onProceed }) {
           {/* URL Input Form */}
           <form onSubmit={handleExtractUrl} className="flex flex-col sm:flex-row items-stretch gap-3">
             <div className="relative flex-1">
-              <Link2 className="w-5 h-5 text-[#9E968B] absolute left-4 top-1/2 -translate-y-1/2" />
+              <Link2 className="w-5 h-5 text-[#6E675F] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <label htmlFor="garment-url-input" className="sr-only">
+                Product shopping URL
+              </label>
               <input
+                id="garment-url-input"
                 type="url"
                 placeholder="Paste clothing link from Myntra, AJIO, Amazon, Flipkart, Zara..."
                 value={inputUrl}
@@ -212,7 +216,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
                   if (isNonFashion) setIsNonFashion(false);
                 }}
                 disabled={loading}
-                className="w-full bg-[#FAF8F5] border border-[#E8E2D5] rounded-2xl pl-12 pr-24 py-4 text-sm text-[#1A1817] placeholder-[#9E968B] focus:outline-none focus:border-[#1A1817] focus:bg-white transition-all shadow-inner"
+                className="w-full bg-[#FAF8F5] border border-[#E8E2D5] rounded-2xl pl-12 pr-24 py-4 text-sm text-[#1A1817] placeholder-[#6E675F] focus:border-[#1A1817] focus:bg-white transition-all shadow-inner"
               />
 
               {/* Paste Button */}
@@ -220,10 +224,11 @@ export default function UrlGarmentExtractor({ onProceed }) {
                 type="button"
                 onClick={handlePasteClipboard}
                 disabled={loading}
+                aria-label="Paste product link from clipboard"
                 className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#F4EFE6] text-[#2D2A26] border border-[#E8E2D5] text-xs font-bold transition-all shadow-sm"
                 title="Paste from clipboard"
               >
-                <Clipboard className="w-3.5 h-3.5 text-[#8C6D3F]" />
+                <Clipboard className="w-3.5 h-3.5 text-[#6E5228]" aria-hidden="true" />
                 <span>Paste</span>
               </button>
             </div>
@@ -233,7 +238,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
               disabled={loading || !inputUrl.trim()}
               className={`flex items-center justify-center gap-2 px-7 py-4 rounded-2xl font-bold text-sm transition-all shadow-md ${
                 loading || !inputUrl.trim()
-                  ? 'bg-[#E8E2D5] text-[#9E968B] cursor-not-allowed'
+                  ? 'bg-[#E8E2D5] text-[#6E675F] cursor-not-allowed'
                   : 'bg-[#1A1817] hover:bg-[#2D2A26] text-white active:scale-[0.98]'
               }`}
             >
@@ -258,7 +263,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
             </p>
 
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] text-[#9E968B] font-semibold">Try sample:</span>
+              <span className="text-[11px] text-[#6E675F] font-semibold">Try sample:</span>
               {sampleUrls.map((s, i) => (
                 <button
                   key={i}
@@ -282,7 +287,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
         <div className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#E8E2D5] relative z-10 space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-bold text-[#1A1817] flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#8C6D3F]" />
+              <Upload className="w-4 h-4 text-[#6E5228]" />
               Manual Garment Image Upload
             </h4>
             <span className="text-[11px] text-[#6E675F]">Accepted: JPG, PNG, WEBP</span>
@@ -290,14 +295,22 @@ export default function UrlGarmentExtractor({ onProceed }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
             <div className="sm:col-span-8 space-y-3">
+              <label htmlFor="manual-garment-name" className="sr-only">
+                Garment name
+              </label>
               <input
+                id="manual-garment-name"
                 type="text"
                 placeholder="Garment Name (e.g. Linen White Shirt)"
                 value={manualGarmentName}
                 onChange={(e) => setManualGarmentName(e.target.value)}
-                className="w-full bg-white border border-[#E8E2D5] rounded-xl px-4 py-2.5 text-xs text-[#1A1817] placeholder-[#9E968B] focus:outline-none focus:border-[#1A1817]"
+                className="w-full bg-white border border-[#E8E2D5] rounded-xl px-4 py-2.5 text-xs text-[#1A1817] placeholder-[#6E675F] focus:border-[#1A1817]"
               />
+              <label htmlFor="manual-garment-file" className="sr-only">
+                Upload garment image file
+              </label>
               <input
+                id="manual-garment-file"
                 type="file"
                 ref={fileInputRef}
                 onChange={handleManualImageUpload}
@@ -309,7 +322,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
                 onClick={() => fileInputRef.current?.click()}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white hover:bg-[#F4EFE6] text-[#1A1817] border border-[#E8E2D5] text-xs font-bold transition-all shadow-sm"
               >
-                <Shirt className="w-4 h-4 text-[#8C6D3F]" />
+                <Shirt className="w-4 h-4 text-[#6E5228]" />
                 Select Garment Image File from Device
               </button>
             </div>
@@ -323,7 +336,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
                   </span>
                 </div>
               ) : (
-                <div className="w-24 h-28 rounded-xl border border-dashed border-[#E8E2D5] bg-white flex flex-col items-center justify-center text-[#9E968B] text-xs">
+                <div className="w-24 h-28 rounded-xl border border-dashed border-[#E8E2D5] bg-white flex flex-col items-center justify-center text-[#6E675F] text-xs">
                   <Shirt className="w-6 h-6 mb-1" />
                   No Image
                 </div>
@@ -337,13 +350,14 @@ export default function UrlGarmentExtractor({ onProceed }) {
       <AnimatePresence>
         {isNonFashion && errorMsg && (
           <motion.div
+            role="alert"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="mt-6 p-5 rounded-2xl bg-[#FFF8F6] border border-[#F5C2B8] text-left space-y-3 relative z-10 shadow-sm"
           >
             <div className="flex items-start gap-3">
-              <ShieldAlert className="w-5 h-5 text-[#B85C38] shrink-0 mt-0.5" />
+              <ShieldAlert className="w-5 h-5 text-[#B85C38] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <h4 className="text-sm font-bold text-[#B85C38]">Not a fashion product</h4>
                 <p className="text-xs text-[#57524A] mt-1 leading-relaxed">{errorMsg}</p>
@@ -360,7 +374,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
                 }}
                 className="px-3.5 py-1.5 rounded-full bg-[#B85C38]/10 hover:bg-[#B85C38]/20 text-[#B85C38] font-bold text-xs transition-all flex items-center gap-1.5"
               >
-                <Upload className="w-3.5 h-3.5" />
+                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                 Upload Clothing Image Manually
               </button>
             </div>
@@ -370,13 +384,14 @@ export default function UrlGarmentExtractor({ onProceed }) {
         {/* General Error Callout */}
         {!isNonFashion && errorMsg && (
           <motion.div
+            role="alert"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="mt-6 p-5 rounded-2xl bg-[#FFF8F6] border border-[#F5C2B8] text-left space-y-3 relative z-10 shadow-sm"
           >
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#B85C38] shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[#B85C38] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <h4 className="text-xs font-bold text-[#B85C38]">Extraction Notice</h4>
                 <p className="text-xs text-[#57524A] mt-1 leading-relaxed">{errorMsg}</p>
@@ -389,7 +404,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
                 onClick={() => setShowManualUpload(true)}
                 className="px-3.5 py-1.5 rounded-full bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[#2D2A26] border border-[#E8E2D5] font-bold text-xs transition-all flex items-center gap-1.5"
               >
-                <Upload className="w-3.5 h-3.5 text-[#8C6D3F]" />
+                <Upload className="w-3.5 h-3.5 text-[#6E5228]" />
                 Switch to Manual Upload Fallback
               </button>
             </div>
@@ -408,8 +423,8 @@ export default function UrlGarmentExtractor({ onProceed }) {
           >
             <div className="flex items-center justify-between border-b border-[#E8E2D5] pb-3">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#8C6D3F]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8C6D3F]">
+                <CheckCircle2 className="w-5 h-5 text-[#6E5228]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#6E5228]">
                   Ready to Try On
                 </span>
               </div>
@@ -436,7 +451,7 @@ export default function UrlGarmentExtractor({ onProceed }) {
               {/* Garment Details & Actions */}
               <div className="sm:col-span-8 space-y-3">
                 <div>
-                  <span className="text-[11px] font-bold text-[#8C6D3F] uppercase tracking-widest">
+                  <span className="text-[11px] font-bold text-[#6E5228] uppercase tracking-widest">
                     {extractedProduct.brand}
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-[#1A1817] leading-snug mt-0.5">

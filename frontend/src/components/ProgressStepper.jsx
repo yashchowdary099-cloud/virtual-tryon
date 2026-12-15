@@ -12,14 +12,14 @@ export default function ProgressStepper({ activeStep }) {
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto mb-10 px-4">
-      <div className="relative flex items-center justify-between">
-        
+    <nav aria-label="Try-on progress" className="w-full max-w-4xl mx-auto mb-10 px-4">
+      <ol className="relative flex items-center justify-between list-none p-0 m-0">
         {/* Background Connector Bar */}
-        <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#E8E2D5] -translate-y-1/2 z-0" />
-        
+        <li aria-hidden="true" className="absolute top-1/2 left-0 right-0 h-0.5 bg-[#E8E2D5] -translate-y-1/2 z-0" />
+
         {/* Active Connector Progress */}
-        <div
+        <li
+          aria-hidden="true"
           className="absolute top-1/2 left-0 h-0.5 bg-[#1A1817] -translate-y-1/2 transition-all duration-500 z-0"
           style={{ width: `${((activeStep - 1) / (steps.length - 1)) * 100}%` }}
         />
@@ -30,34 +30,42 @@ export default function ProgressStepper({ activeStep }) {
           const isCurrent = step.id === activeStep;
 
           return (
-            <div key={step.id} className="relative z-10 flex flex-col items-center group">
+            <li
+              key={step.id}
+              aria-current={isCurrent ? 'step' : undefined}
+              className="relative z-10 flex flex-col items-center group"
+            >
               <div
+                aria-hidden="true"
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 ${
                   isCompleted
                     ? 'bg-[#1A1817] text-white shadow-md ring-2 ring-[#1A1817]/20'
                     : isCurrent
                     ? 'bg-[#1A1817] text-white shadow-md scale-110 ring-4 ring-[#8C6D3F]/20'
-                    : 'bg-white text-[#9E968B] border border-[#E8E2D5] shadow-sm'
+                    : 'bg-white text-[#6E675F] border border-[#E8E2D5] shadow-sm'
                 }`}
               >
                 {isCompleted ? <Check className="w-4 h-4 text-[#C59B27]" /> : <Icon className="w-4 h-4" />}
               </div>
-              
+
               <span
                 className={`mt-2.5 text-[11px] font-semibold tracking-tight transition-colors duration-200 hidden sm:block ${
                   isCurrent
                     ? 'text-[#1A1817] font-bold'
                     : isCompleted
                     ? 'text-[#57524A]'
-                    : 'text-[#9E968B]'
+                    : 'text-[#6E675F]'
                 }`}
               >
                 {step.label}
               </span>
-            </div>
+              <span className="sr-only sm:hidden">
+                {step.label} {isCurrent ? '(current step)' : isCompleted ? '(completed)' : ''}
+              </span>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ol>
+    </nav>
   );
 }

@@ -1,5 +1,7 @@
 package com.sfit.dto.checkout;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public class CheckoutItemDto {
@@ -8,8 +10,10 @@ public class CheckoutItemDto {
     private String selectedSize;
 
     @NotNull(message = "Product price is required")
+    @DecimalMin(value = "0.01", message = "Product price must be positive")
     private Double price;
 
+    @Min(value = 1, message = "Quantity must be at least 1")
     private Integer quantity = 1;
     private String image;
 

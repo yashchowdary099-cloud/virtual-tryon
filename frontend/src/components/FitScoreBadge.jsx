@@ -9,7 +9,7 @@ export default function FitScoreBadge({ score = 94, recommendedSize = 'M' }) {
         bg: 'bg-white',
         border: 'border-[#E8E2D5]',
         text: 'text-[#1A1817]',
-        badge: 'bg-[#F4EFE6] text-[#8C6D3F] border-[#E8E2D5]',
+        badge: 'bg-[#F4EFE6] text-[#6E5228] border-[#E8E2D5]',
         label: 'Perfect Match'
       };
     } else if (val >= 80) {
@@ -17,7 +17,7 @@ export default function FitScoreBadge({ score = 94, recommendedSize = 'M' }) {
         bg: 'bg-white',
         border: 'border-[#E8E2D5]',
         text: 'text-[#1A1817]',
-        badge: 'bg-[#F4EFE6] text-[#8C6D3F] border-[#E8E2D5]',
+        badge: 'bg-[#F4EFE6] text-[#6E5228] border-[#E8E2D5]',
         label: 'Good Fit'
       };
     } else {
@@ -67,7 +67,7 @@ export default function FitScoreBadge({ score = 94, recommendedSize = 'M' }) {
               {theme.label}
             </span>
             <span className="text-xs text-[#6E675F] flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#8C6D3F]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6E5228]" />
               AI Verified
             </span>
           </div>

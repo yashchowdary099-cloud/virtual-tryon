@@ -90,3 +90,17 @@ npm install
 npm run dev
 ```
 *Frontend runs on `http://localhost:5173/`*
+
+---
+
+## ✅ Coverage Across All 8 Quality & Architecture Areas
+
+1. **Backend (Spring Boot / Java 17)**: `cd backend-spring && .\mvnw.cmd test` (97 tests covering controllers, services, garment extraction, DB repositories, security, and rate limiting).
+2. **Frontend (React + Vite + Vitest)**: `cd frontend && npm test` (component, interaction, XSS-safety, and `axe-core` tests).
+3. **Browser E2E & Live Accessibility (Playwright + Axe)**: `cd e2e && npm test` (runs end-to-end journey against the packaged Spring Boot JAR + Vite preview with live WCAG checks and navigation timing assertions).
+4. **Database (H2 / MySQL + Spring Data JPA)**: Indexes, non-null & unique constraints, cascade persistence, JPQL search queries, and `@DataJpaTest` verification in `RepositoryDatabaseTest.java`.
+5. **Build & Deployment**: Multi-stage Dockerfiles (`backend-spring/Dockerfile`, `frontend/Dockerfile` + `nginx.conf`), `docker-compose.yml` (MySQL + Spring Boot + Nginx), and `.github/workflows/ci.yml`.
+6. **Accessibility (WCAG 2.2 AA)**: Skip-to-content link, `:focus-visible` outlines, reduced-motion CSS, `htmlFor` form labels, accessible modals (`role="dialog"`), `eslint-plugin-jsx-a11y` (`npm run lint`), and `@axe-core/playwright`.
+7. **Security**: Spring Security stateless HMAC-SHA256 JWT auth, OTP attempt lockout + `SecureRandom`, IP rate limiting, catalog price verification, order ownership/role checks (`SecurityIntegrationTest.java`), security headers, and SSRF protection (`UrlSafety.java`).
+8. **Performance**: `@Cacheable(sync = true)` + Hibernate `@BatchSize`, HTTP gzip compression, Vite route-level code splitting (`React.lazy`), lazy images, non-blocking fonts, concurrent HTTP load benchmark (`node performance/load-test.mjs --spawn`), and `performance/k6-load.js`.
+

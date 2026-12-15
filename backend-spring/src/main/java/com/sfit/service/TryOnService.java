@@ -177,16 +177,23 @@ public class TryOnService {
         String originalFilename = file.getOriginalFilename();
         String ext = ".jpg";
         if (originalFilename != null && originalFilename.contains(".")) {
-            ext = originalFilename.substring(originalFilename.lastIndexOf("."));
+            String candidate = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
+            if (".jpg".equals(candidate) || ".jpeg".equals(candidate) || ".png".equals(candidate) || ".webp".equals(candidate)) {
+                ext = candidate;
+            }
         }
-        String filename = prefix + "-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8) + ext;
-        Path targetLocation = uploadPath.resolve(filename);
+        String safePrefix = prefix.replaceAll("[^a-zA-Z0-9_-]", "");
+        String filename = safePrefix + "-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8) + ext;
+        Path targetLocation = uploadPath.resolve(filename).normalize();
+        if (!targetLocation.startsWith(uploadPath)) {
+            throw new IllegalArgumentException("Invalid upload file path");
+        }
         try {
             Files.copy(file.getInputStream(), targetLocation);
             return filename;
         } catch (IOException e) {
             log.error("Failed to save uploaded file: {}", filename, e);
-            return filename;
+            throw new IllegalStateException("Failed to persist uploaded file", e);
         }
     }
 }
