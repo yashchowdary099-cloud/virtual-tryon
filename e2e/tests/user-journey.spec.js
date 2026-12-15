@@ -22,9 +22,12 @@ test.describe('SFit Full End-to-End 4-Step Virtual Try-On, Accessibility & Perfo
   test('catalog -> body capture -> AI fitting -> fit analysis + axe & timing checks', async ({
     page
   }) => {
-    // 1. Load Catalog and verify performance timing & removed UI elements
+    // 1. Load Catalog and verify performance timing, favicon & removed UI elements
     await page.goto('/');
     await expect(page).toHaveTitle('SFit – AI Virtual Try-On for Clothes');
+    const iconResp = await page.request.get('/sfit-logo.svg');
+    expect(iconResp.status()).toBe(200);
+    expect(iconResp.headers()['content-type']).toContain('image/svg+xml');
     await expect(page.getByRole('heading', { name: /Virtually Wear/i })).toBeVisible();
     await expect(page.getByText('HIGHLANDER Men Slim Fit Navy Shirt')).toBeVisible();
 
