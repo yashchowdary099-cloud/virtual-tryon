@@ -62,6 +62,13 @@
       <artifactId>spring-boot-starter-validation</artifactId>
     </dependency>
 
+    <!-- PostgreSQL Driver (Neon PostgreSQL cloud database) -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
     <!-- MySQL Driver -->
     <dependency>
       <groupId>com.mysql</groupId>

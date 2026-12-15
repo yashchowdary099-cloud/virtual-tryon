@@ -21,8 +21,8 @@ public class ProductService {
 
     @Cacheable(value = "products", key = "(#category ?: 'ALL') + '|' + (#search ?: '') + '|' + (#sort ?: '')", sync = true)
     public List<Product> getProducts(String category, String search, String sort) {
-        String normalizedCategory = (category == null || category.isBlank()) ? null : category.trim();
-        String normalizedSearch = (search == null || search.isBlank()) ? null : search.trim();
+        String normalizedCategory = (category == null || category.isBlank()) ? "" : category.trim();
+        String normalizedSearch = (search == null || search.isBlank()) ? "" : search.trim();
 
         List<Product> products = new ArrayList<>(
                 productRepository.searchProducts(normalizedCategory, normalizedSearch)

@@ -44,6 +44,23 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void allowsConfiguredVercelCorsOriginsAndRejectsUntrustedOrigin() throws Exception {
+        mockMvc.perform(get("/api/products")
+                        .header(HttpHeaders.ORIGIN, "https://virtual-try-on-liard.vercel.app"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://virtual-try-on-liard.vercel.app"));
+
+        mockMvc.perform(get("/api/products")
+                        .header(HttpHeaders.ORIGIN, "https://virtual-try-on-preview.vercel.app"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://virtual-try-on-preview.vercel.app"));
+
+        mockMvc.perform(get("/api/products")
+                        .header(HttpHeaders.ORIGIN, "https://evil.example.com"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void protectedAndAdminEndpointsRejectUnauthenticatedRequests() throws Exception {
         mockMvc.perform(get("/api/auth/me"))
                 .andExpect(status().isUnauthorized());

@@ -50,6 +50,9 @@ class RepositoryDatabaseTest {
                 .build();
         productRepository.saveAllAndFlush(List.of(p1, p2));
 
+        List<Product> all = productRepository.searchProducts(null, null);
+        assertEquals(2, all.size());
+
         List<Product> shirts = productRepository.searchProducts("Men's Shirts", null);
         assertEquals(1, shirts.size());
         assertEquals("p_shirt_1", shirts.get(0).getId());

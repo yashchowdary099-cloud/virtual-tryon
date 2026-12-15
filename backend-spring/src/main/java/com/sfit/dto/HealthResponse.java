@@ -3,6 +3,7 @@ package com.sfit.dto;
 public class HealthResponse {
     private String status;
     private String app;
+    private String databaseEngine;
     private String activeTryOnProvider;
     private String huggingFaceApiTokenStatus;
     private String huggingFaceTokenMasked;
@@ -15,6 +16,7 @@ public class HealthResponse {
     public HealthResponse(
             String status,
             String app,
+            String databaseEngine,
             String activeTryOnProvider,
             String huggingFaceApiTokenStatus,
             String huggingFaceTokenMasked,
@@ -23,6 +25,7 @@ public class HealthResponse {
             String timestamp) {
         this.status = status;
         this.app = app;
+        this.databaseEngine = databaseEngine;
         this.activeTryOnProvider = activeTryOnProvider;
         this.huggingFaceApiTokenStatus = huggingFaceApiTokenStatus;
         this.huggingFaceTokenMasked = huggingFaceTokenMasked;
@@ -38,6 +41,7 @@ public class HealthResponse {
     public static class Builder {
         private String status;
         private String app;
+        private String databaseEngine;
         private String activeTryOnProvider;
         private String huggingFaceApiTokenStatus;
         private String huggingFaceTokenMasked;
@@ -47,6 +51,7 @@ public class HealthResponse {
 
         public Builder status(String status) { this.status = status; return this; }
         public Builder app(String app) { this.app = app; return this; }
+        public Builder databaseEngine(String databaseEngine) { this.databaseEngine = databaseEngine; return this; }
         public Builder activeTryOnProvider(String provider) { this.activeTryOnProvider = provider; return this; }
         public Builder huggingFaceApiTokenStatus(String status) { this.huggingFaceApiTokenStatus = status; return this; }
         public Builder huggingFaceTokenMasked(String token) { this.huggingFaceTokenMasked = token; return this; }
@@ -57,6 +62,7 @@ public class HealthResponse {
             return new HealthResponse(
                     status,
                     app,
+                    databaseEngine,
                     activeTryOnProvider,
                     huggingFaceApiTokenStatus,
                     huggingFaceTokenMasked,
@@ -71,6 +77,8 @@ public class HealthResponse {
     public void setStatus(String status) { this.status = status; }
     public String getApp() { return app; }
     public void setApp(String app) { this.app = app; }
+    public String getDatabaseEngine() { return databaseEngine; }
+    public void setDatabaseEngine(String databaseEngine) { this.databaseEngine = databaseEngine; }
     public String getActiveTryOnProvider() { return activeTryOnProvider; }
     public void setActiveTryOnProvider(String activeTryOnProvider) { this.activeTryOnProvider = activeTryOnProvider; }
     public String getHuggingFaceApiTokenStatus() { return huggingFaceApiTokenStatus; }

@@ -93,6 +93,29 @@ npm run dev
 
 ---
 
+## ☁️ Production Deployment (Vercel + Render + Neon)
+
+1. **Database — Neon (PostgreSQL):**
+   - Create a Neon PostgreSQL database and copy the pooled connection string (`postgresql://user:password@ep-xxx.aws.neon.tech/neondb?sslmode=require`).
+   - `backend-spring` includes PostgreSQL JDBC support and automatically converts `postgresql://` / `postgres://` `DATABASE_URL` values into `jdbc:postgresql://...` (`application-neon.properties`).
+
+2. **Backend — Render (`backend-spring/` + `render.yaml`):**
+   - Deploy via Blueprint (`render.yaml`) or create a Render **Web Service** (`Docker` runtime, Dockerfile `backend-spring/Dockerfile`, context `backend-spring`, Health Check Path `/api/health`).
+   - Set environment variables on Render:
+     - `SPRING_PROFILES_ACTIVE=neon`
+     - `DATABASE_URL=<your-neon-postgresql-connection-string>`
+     - `HF_TOKEN=<your-hugging-face-token>`
+     - `TRYON_PROVIDER=huggingface`
+     - `TRYON_MOCK_ENABLED=false`
+     - `JWT_SECRET=<random-32+-char-secret>`
+     - `CORS_ALLOWED_ORIGINS=https://virtual-try-on-liard.vercel.app,https://*.vercel.app,http://localhost:5173`
+
+3. **Frontend — Vercel (`frontend/`):**
+   - Root Directory: `frontend` (Build Command `npm run build`, Output Directory `dist`).
+   - Set environment variable in Vercel: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` and redeploy.
+
+---
+
 ## ✅ Coverage Across All 8 Quality & Architecture Areas
 
 1. **Backend (Spring Boot / Java 17)**: `cd backend-spring && .\mvnw.cmd test` (97 tests covering controllers, services, garment extraction, DB repositories, security, and rate limiting).
