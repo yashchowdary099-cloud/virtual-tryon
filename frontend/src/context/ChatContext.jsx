@@ -14,9 +14,9 @@ export function ChatProvider({ children }) {
     {
       id: 'msg_welcome',
       sender: 'bot',
-      text: "👋 Hi! I'm **SFit Assistant**. I can help you find shirts & tops, calculate your exact size in CM, check your bag, or guide 3D virtual try-on!\n\nWhat can I help you with today?",
+      text: "👋 Hi! I'm **SFit Assistant**. I can help you find shirts & tops, calculate your exact size in CM, or guide 3D virtual try-on!\n\nWhat can I help you with today?",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      quickReplies: ["Show shirts under ₹1000", "Find my size in CM", "How does 3D try-on work?", "What's in my bag?"]
+      quickReplies: ["Show shirts under ₹1000", "Find my size in CM", "How does 3D try-on work?", "Suggest formal shirts"]
     }
   ]);
 

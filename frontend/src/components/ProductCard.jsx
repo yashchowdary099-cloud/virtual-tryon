@@ -1,22 +1,15 @@
 import React from 'react';
-import { Sparkles, Star, ShoppingBag, Check, Tag } from 'lucide-react';
+import { Sparkles, Star, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTryOn } from '../context/TryOnContext';
 
 export default function ProductCard({ product }) {
   const navigate = useNavigate();
-  const { selectProductForTryOn, addToCart, cart } = useTryOn();
-
-  const isAlreadyInCart = cart.some((item) => item.id === product.id);
+  const { selectProductForTryOn } = useTryOn();
 
   const handleTryOn = () => {
     selectProductForTryOn(product);
     navigate('/capture');
-  };
-
-  const handleAddToCart = (e) => {
-    e.stopPropagation();
-    addToCart(product, product.sizes?.[0] || 'M');
   };
 
   const discountPercent = product.mrp ? Math.round(((product.mrp - product.price) / product.mrp) * 100) : 40;
@@ -90,33 +83,15 @@ export default function ProductCard({ product }) {
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="p-5 pt-0 grid grid-cols-5 gap-2">
+      {/* Action Button */}
+      <div className="p-5 pt-0">
         <button
           type="button"
           onClick={handleTryOn}
-          className="col-span-4 flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white text-xs font-bold shadow-md transition-all duration-200 active:scale-[0.98]"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white text-xs font-bold shadow-md transition-all duration-200 active:scale-[0.98]"
         >
           <Sparkles className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
           Try On This Garment
-        </button>
-
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          title={isAlreadyInCart ? 'In Bag (Add another)' : 'Add to Bag'}
-          aria-label={`Add ${product.name} to bag`}
-          className={`col-span-1 flex items-center justify-center rounded-full border transition-all duration-200 min-h-[40px] ${
-            isAlreadyInCart
-              ? 'bg-[#F4EFE6] border-[#8C6D3F] text-[#6E5228]'
-              : 'bg-[#FAF7F2] border-[#E8E2D5] text-[#1A1817] hover:bg-white'
-          }`}
-        >
-          {isAlreadyInCart ? (
-            <Check className="w-4 h-4 text-[#6E5228]" aria-hidden="true" />
-          ) : (
-            <ShoppingBag className="w-4 h-4 text-[#1A1817]" aria-hidden="true" />
-          )}
         </button>
       </div>
     </article>

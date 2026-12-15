@@ -20,14 +20,6 @@ export default function UrlGarmentExtractor({ onProceed }) {
   const [manualImagePreview, setManualImagePreview] = useState(null);
   const [manualGarmentName, setManualGarmentName] = useState('');
 
-  // Sample fashion URLs for user testing
-  const sampleUrls = [
-    { label: "Myntra Shirt", url: 'https://www.myntra.com/shirts/highlander/highlander-men-navy-blue-slim-fit-casual-shirt/11234567/buy' },
-    { label: "Amazon Top", url: 'https://www.amazon.in/dp/B08X123456' },
-    { label: "AJIO Outfit", url: 'https://www.ajio.com/p/461234567_blue' },
-    { label: "Zara Dress", url: 'https://www.zara.com/in/en/floral-print-dress-p01234567.html' }
-  ];
-
   // Handle Clipboard Paste
   const handlePasteClipboard = async () => {
     try {
@@ -256,29 +248,11 @@ export default function UrlGarmentExtractor({ onProceed }) {
             </button>
           </form>
 
-          {/* Supported Sites & Quick Sample Links */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs border-t border-[#F4EFE6] pt-3">
+          {/* Supported Stores */}
+          <div className="pt-3 text-xs border-t border-[#F4EFE6]">
             <p className="text-[#6E675F] text-[11px] font-medium">
               Supported stores: <strong>Myntra, AJIO, Amazon, Flipkart, Zara, Meesho</strong> & major fashion sites.
             </p>
-
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] text-[#6E675F] font-semibold">Try sample:</span>
-              {sampleUrls.map((s, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => {
-                    setInputUrl(s.url);
-                    setErrorMsg(null);
-                    setIsNonFashion(false);
-                  }}
-                  className="px-2.5 py-1 rounded-full bg-[#F4EFE6] hover:bg-[#E8E2D5] text-[#57524A] hover:text-[#1A1817] text-[11px] font-bold transition-all"
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
           </div>
 
         </div>

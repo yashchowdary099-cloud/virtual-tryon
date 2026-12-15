@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, ShoppingBag, ArrowRight, RotateCcw, Check, ShieldCheck, Ruler, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ArrowRight, RotateCcw, Ruler, CheckCircle2, Download } from 'lucide-react';
 import ProgressStepper from '../components/ProgressStepper';
 import FitScoreBadge from '../components/FitScoreBadge';
 import AngleViewer from '../components/AngleViewer';
@@ -11,19 +11,18 @@ import { useTryOn } from '../context/TryOnContext';
 
 export default function FitResult() {
   const navigate = useNavigate();
-  const { selectedProduct, tryOnResult, userMeasurements, updateUserMeasurements, addToCart, setActiveStep } = useTryOn();
+  const { selectedProduct, tryOnResult, userMeasurements, updateUserMeasurements, setActiveStep } = useTryOn();
 
   const defaultUserSize = userMeasurements?.userSize || tryOnResult?.recommendedSize || 'L';
   const [selectedSize, setSelectedSize] = useState(defaultUserSize);
   const [showCmModal, setShowCmModal] = useState(false);
-  const [addedToCartSuccess, setAddedToCartSuccess] = useState(false);
 
   useEffect(() => {
     setActiveStep(4);
     if (userMeasurements?.userSize) {
       setSelectedSize(userMeasurements.userSize);
     }
-  }, [tryOnResult, userMeasurements]);
+  }, [tryOnResult, userMeasurements, setActiveStep]);
 
   const fallbackProduct = selectedProduct || {
     id: 'prod_levis_1',
@@ -59,12 +58,16 @@ export default function FitResult() {
     updateUserMeasurements({ userSize: sz });
   };
 
-  const handleAddToCartAndProceed = () => {
-    addToCart(fallbackProduct, selectedSize);
-    setAddedToCartSuccess(true);
-    setTimeout(() => {
-      navigate('/checkout');
-    }, 600);
+  const resultImageUrl = tryOnResult?.angles?.front?.url || '';
+
+  const handleDownloadResult = () => {
+    if (!resultImageUrl) return;
+    const link = document.createElement('a');
+    link.href = resultImageUrl;
+    link.download = `sfit-tryon-${selectedSize}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -219,24 +222,33 @@ export default function FitResult() {
               </div>
             </div>
 
-            {/* Primary Action Button */}
-            <button
-              onClick={handleAddToCartAndProceed}
-              className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white font-bold text-sm shadow-md active:scale-[0.98] transition-all"
-            >
-              {addedToCartSuccess ? (
-                <>
-                  <Check className="w-5 h-5 text-[#C59B27]" />
-                  Added Size {selectedSize}! Redirecting to Bag...
-                </>
-              ) : (
-                <>
-                  <ShoppingBag className="w-4 h-4 text-[#C59B27]" />
-                  Add Size {selectedSize} to Bag & Checkout (₹{fallbackProduct.price?.toLocaleString('en-IN')})
-                  <ArrowRight className="w-4 h-4" />
-                </>
+            {/* Primary Try-On Actions */}
+            <div className="space-y-3">
+              {resultImageUrl && (
+                <button
+                  type="button"
+                  onClick={handleDownloadResult}
+                  className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-full bg-[#1A1817] hover:bg-[#2D2A26] text-white font-bold text-sm shadow-md active:scale-[0.98] transition-all"
+                >
+                  <Download className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
+                  Download Try-On Image (Size {selectedSize})
+                </button>
               )}
-            </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className={`w-full flex items-center justify-center gap-2 py-4 px-6 rounded-full font-bold text-sm transition-all active:scale-[0.98] ${
+                  resultImageUrl
+                    ? 'bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[#1A1817] border border-[#E8E2D5] shadow-sm'
+                    : 'bg-[#1A1817] hover:bg-[#2D2A26] text-white shadow-md'
+                }`}
+              >
+                <Sparkles className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
+                Try Another Outfit
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
 
           </div>
 

@@ -1,9 +1,8 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Catalog from './pages/Catalog';
 import ChatbotWidget from './components/ChatbotWidget';
-import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { TryOnProvider } from './context/TryOnContext';
 import { ChatProvider } from './context/ChatContext';
@@ -11,9 +10,6 @@ import { ChatProvider } from './context/ChatContext';
 const BodyCapture = lazy(() => import('./pages/BodyCapture'));
 const FittingProcess = lazy(() => import('./pages/FittingProcess'));
 const FitResult = lazy(() => import('./pages/FitResult'));
-const Checkout = lazy(() => import('./pages/Checkout'));
-const Login = lazy(() => import('./pages/Login'));
-const Orders = lazy(() => import('./pages/Orders'));
 
 function RouteLoader() {
   return (
@@ -43,26 +39,10 @@ export default function App() {
                 <Suspense fallback={<RouteLoader />}>
                   <Routes>
                     <Route path="/" element={<Catalog />} />
-                    <Route path="/login" element={<Login />} />
                     <Route path="/capture" element={<BodyCapture />} />
                     <Route path="/fitting" element={<FittingProcess />} />
                     <Route path="/result" element={<FitResult />} />
-                    <Route
-                      path="/checkout"
-                      element={
-                        <ProtectedRoute>
-                          <Checkout />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route
-                      path="/orders"
-                      element={
-                        <ProtectedRoute>
-                          <Orders />
-                        </ProtectedRoute>
-                      }
-                    />
+                    <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Suspense>
               </main>

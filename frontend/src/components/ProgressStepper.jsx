@@ -1,14 +1,13 @@
 // FILE: frontend/src/components/ProgressStepper.jsx
 import React from 'react';
-import { Check, Shirt, Camera, Cpu, Sparkles, CreditCard } from 'lucide-react';
+import { Check, Shirt, Camera, Cpu, Sparkles } from 'lucide-react';
 
 export default function ProgressStepper({ activeStep }) {
   const steps = [
     { id: 1, label: 'Select Outfit', icon: Shirt },
     { id: 2, label: 'Photo Capture', icon: Camera },
     { id: 3, label: 'AI Fitting', icon: Cpu },
-    { id: 4, label: 'Fit Analysis', icon: Sparkles },
-    { id: 5, label: 'Checkout', icon: CreditCard }
+    { id: 4, label: 'Fit Analysis', icon: Sparkles }
   ];
 
   return (
