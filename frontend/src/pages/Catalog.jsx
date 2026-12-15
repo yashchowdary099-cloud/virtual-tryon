@@ -120,7 +120,7 @@ export default function Catalog() {
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#6E5228] text-[11px] font-extrabold uppercase tracking-widest mb-5">
               <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" aria-hidden="true" />
-              SFit Neural Fitting Studio
+              SFit – AI Virtual Try-On for Clothes
             </span>
 
             <h1 className="font-serif text-4xl sm:text-6xl font-bold text-[#1A1817] tracking-tight leading-[1.1] mb-6">

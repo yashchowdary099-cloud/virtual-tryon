@@ -25,7 +25,7 @@ class HealthControllerTest {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("online"))
-                .andExpect(jsonPath("$.app").value("SFit Virtual Try-On & AI Assistant API"))
+                .andExpect(jsonPath("$.app").value("SFit – AI Virtual Try-On for Clothes"))
                 .andExpect(jsonPath("$.activeTryOnProvider").value("HUGGINGFACE"))
                 .andExpect(jsonPath("$.huggingFaceApiTokenStatus").value("Valid Format Loaded"))
                 .andExpect(jsonPath("$.huggingFaceTokenMasked").value("hf_te...9999"))

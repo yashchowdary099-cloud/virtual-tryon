@@ -139,7 +139,7 @@ export default function FittingProcess() {
 
         <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F4EFE6] border border-[#E8E2D5] text-[#6E5228] text-xs font-extrabold uppercase tracking-widest mb-3">
           <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-          TrueFit AI Neural Fitting
+          SFit – AI Virtual Try-On for Clothes
         </span>
 
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1817] tracking-tight mb-2">

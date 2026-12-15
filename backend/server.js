@@ -32,7 +32,7 @@ app.get('/api/health', (req, res) => {
 
   res.json({
     status: 'online',
-    app: 'TrueFit Virtual Try-On & AI Assistant API',
+    app: 'SFit – AI Virtual Try-On for Clothes',
     supabaseAuth: isSupabaseConfigured ? 'Configured' : 'Missing / Placeholder in backend/.env',
     timestamp: new Date().toISOString()
   });
@@ -51,7 +51,7 @@ const server = app.listen(PORT, () => {
   const isSupabaseConfigured = Boolean(supabaseUrl && !supabaseUrl.includes('placeholder'));
 
   console.log(`===================================================`);
-  console.log(` 🚀 TrueFit Backend Server Running on Port ${PORT}`);
+  console.log(` 🚀 SFit – AI Virtual Try-On for Clothes Running on Port ${PORT}`);
   console.log(` 🔐 SUPABASE_AUTH:       ${isSupabaseConfigured ? 'Configured' : '❌ NOT CONFIGURED (Add SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY in .env)'}`);
   console.log(` 🌐 Health check: http://localhost:${PORT}/api/health`);
   console.log(` 📦 Product API:  http://localhost:${PORT}/api/products`);

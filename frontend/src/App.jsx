@@ -75,9 +75,9 @@ export default function App() {
                 <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-2 font-bold text-[#1A1817]">
                     <span className="w-2 h-2 rounded-full bg-[#8C6D3F]" aria-hidden="true" />
-                    <span className="font-serif font-bold text-[#1A1817] text-sm">TrueFit</span> AI Virtual Garment Fitting Studio
+                    <span className="font-serif font-bold text-[#1A1817] text-sm">SFit</span> – AI Virtual Try-On for Clothes
                   </div>
-                  <p>© {new Date().getFullYear()} TrueFit Virtual Try-On. All rights reserved.</p>
+                  <p>© {new Date().getFullYear()} SFit – AI Virtual Try-On for Clothes. All rights reserved.</p>
                 </div>
               </footer>
             </div>

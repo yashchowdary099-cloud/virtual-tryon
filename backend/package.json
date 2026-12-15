@@ -1,7 +1,7 @@
 {
-  "name": "truefit-backend",
+  "name": "sfit-backend-express",
   "version": "1.0.0",
-  "description": "TrueFit AI Virtual Try-On Express REST API Backend",
+  "description": "SFit – AI Virtual Try-On for Clothes Express REST API Backend",
   "main": "server.js",
   "scripts": {
     "predev": "npx --yes kill-port 5000",

@@ -41,7 +41,7 @@ function saveUsers(users) {
 router.get('/', (req, res) => {
   res.json({
     status: 'active',
-    message: 'TrueFit Express Backend Auth API'
+    message: 'SFit – AI Virtual Try-On for Clothes Auth API'
   });
 });
 

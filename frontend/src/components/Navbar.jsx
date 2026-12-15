@@ -20,7 +20,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E8E2D5] bg-[#FAF8F5]/95 backdrop-blur-md transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-        {/* Luxury Fashion Brand Logo: TrueFit */}
+        {/* Brand Logo: SFit – AI Virtual Try-On for Clothes */}
         <Link to="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-full bg-[#1A1817] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
             <Sparkles className="w-5 h-5 text-[#C59B27]" aria-hidden="true" />
@@ -28,14 +28,14 @@ export default function Navbar() {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1817]">
-                TrueFit
+                SFit
               </span>
               <span className="text-[9px] font-black tracking-widest uppercase bg-[#F4EFE6] text-[#6E5228] px-2 py-0.5 rounded-full border border-[#E8E2D5]">
                 AI FASHION
               </span>
             </div>
             <p className="text-[9px] text-[#6E675F] font-medium tracking-widest uppercase hidden sm:block">
-              Virtual Fitting Studio
+              AI Virtual Try-On for Clothes
             </p>
           </div>
         </Link>

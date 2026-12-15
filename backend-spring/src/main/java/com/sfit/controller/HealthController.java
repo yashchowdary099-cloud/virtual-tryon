@@ -28,7 +28,7 @@ public class HealthController {
 
         HealthResponse response = HealthResponse.builder()
                 .status("online")
-                .app("SFit Virtual Try-On & AI Assistant API")
+                .app("SFit – AI Virtual Try-On for Clothes")
                 .activeTryOnProvider(tokenResolver.resolveProvider())
                 .huggingFaceApiTokenStatus(hfConfigured ? "Valid Format Loaded" : "Missing / Placeholder")
                 .huggingFaceTokenMasked(tokenResolver.maskToken(hfToken))

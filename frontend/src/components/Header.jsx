@@ -22,7 +22,10 @@ export default function Header() {
             <Sparkles className="w-4 h-4 text-[#C59B27]" />
           </div>
           <span className="font-serif text-2xl font-bold tracking-tight text-[#1A1817]">
-            TrueFit
+            SFit
+          </span>
+          <span className="text-xs font-medium text-[#6E675F] hidden sm:inline">
+            – AI Virtual Try-On for Clothes
           </span>
         </Link>
 

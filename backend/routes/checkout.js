@@ -44,7 +44,7 @@ router.post('/', optionalAuth, (req, res) => {
       userId: authenticatedUserId,
       userEmail: authenticatedUserEmail,
       customer: customer || {
-        fullName: authenticatedUserEmail ? authenticatedUserEmail.split('@')[0] : 'TrueFit User',
+        fullName: authenticatedUserEmail ? authenticatedUserEmail.split('@')[0] : 'SFit User',
         phone: '+91 98765 43210',
         city: 'Bengaluru',
         pincode: '560001'
