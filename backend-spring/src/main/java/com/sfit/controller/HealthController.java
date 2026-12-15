@@ -1,7 +1,7 @@
 package com.sfit.controller;
 
+import com.sfit.config.TryOnTokenResolver;
 import com.sfit.dto.HealthResponse;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,25 +13,27 @@ import java.time.Instant;
 @RequestMapping("/api/health")
 public class HealthController {
 
-    @Value("${replicate.api.token:}")
-    private String replicateToken;
+    private final TryOnTokenResolver tokenResolver;
+
+    public HealthController(TryOnTokenResolver tokenResolver) {
+        this.tokenResolver = tokenResolver;
+    }
 
     @GetMapping
     public ResponseEntity<HealthResponse> getHealth() {
-        boolean isConfigured = replicateToken != null 
-                && !replicateToken.isBlank() 
-                && !replicateToken.contains("your_replicate");
-
-        String maskedToken = isConfigured 
-                ? replicateToken.substring(0, Math.min(5, replicateToken.length())) + "..." + 
-                  (replicateToken.length() > 4 ? replicateToken.substring(replicateToken.length() - 4) : "")
-                : "NOT CONFIGURED (Placeholder)";
+        String hfToken = tokenResolver.getHuggingFaceToken();
+        boolean hfConfigured = tokenResolver.isHuggingFaceConfigured();
+        String repToken = tokenResolver.getReplicateToken();
+        boolean repConfigured = tokenResolver.isReplicateConfigured();
 
         HealthResponse response = HealthResponse.builder()
                 .status("online")
                 .app("SFit Virtual Try-On & AI Assistant API")
-                .replicateApiTokenStatus(isConfigured ? "Valid Format Loaded" : "Missing / Placeholder")
-                .replicateTokenMasked(maskedToken)
+                .activeTryOnProvider(tokenResolver.resolveProvider())
+                .huggingFaceApiTokenStatus(hfConfigured ? "Valid Format Loaded" : "Missing / Placeholder")
+                .huggingFaceTokenMasked(tokenResolver.maskToken(hfToken))
+                .replicateApiTokenStatus(repConfigured ? "Valid Format Loaded" : "Missing / Placeholder")
+                .replicateTokenMasked(tokenResolver.maskToken(repToken))
                 .timestamp(Instant.now().toString())
                 .build();
 

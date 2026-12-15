@@ -1,9 +1,11 @@
 package com.sfit.service;
 
+import com.sfit.config.TryOnTokenResolver;
 import com.sfit.dto.tryon.TryOnResponse;
 import com.sfit.exception.ReplicateApiException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,12 +26,20 @@ public class TryOnService {
 
     private static final Logger log = LoggerFactory.getLogger(TryOnService.class);
     private final ReplicateClientService replicateClientService;
+    private final HuggingFaceClientService huggingFaceClientService;
+    private final TryOnTokenResolver tokenResolver;
 
     @Value("${app.upload.dir:uploads}")
     private String uploadDir;
 
-    public TryOnService(ReplicateClientService replicateClientService) {
+    @Autowired
+    public TryOnService(
+            ReplicateClientService replicateClientService,
+            HuggingFaceClientService huggingFaceClientService,
+            TryOnTokenResolver tokenResolver) {
         this.replicateClientService = replicateClientService;
+        this.huggingFaceClientService = huggingFaceClientService;
+        this.tokenResolver = tokenResolver;
     }
 
     public TryOnResponse processTryOn(
@@ -101,24 +111,40 @@ public class TryOnService {
             rightImgFileUrl = baseUrl + "/uploads/" + savedFilename;
         }
 
-        // Call Replicate AI Model
+        // Dispatch to active AI Virtual Try-On provider (Hugging Face IDM-VTON, Replicate, or Mock)
+        String provider = tokenResolver.resolveProvider();
+        String targetDescription = garmentName != null && !garmentName.isBlank() ? garmentName : "casual shirt";
         String aiCompositedResultUrl;
+        String providerLabel;
         try {
-            aiCompositedResultUrl = replicateClientService.runVirtualTryOn(
-                    humanDataUri,
-                    targetGarmentUrl,
-                    "upper_body",
-                    garmentName != null && !garmentName.isBlank() ? garmentName : "casual shirt"
-            );
+            if (TryOnTokenResolver.PROVIDER_HUGGINGFACE.equals(provider)) {
+                providerLabel = "Hugging Face IDM-VTON AI";
+                aiCompositedResultUrl = huggingFaceClientService.runVirtualTryOn(
+                        humanDataUri,
+                        targetGarmentUrl,
+                        "upper_body",
+                        targetDescription
+                );
+            } else {
+                providerLabel = TryOnTokenResolver.PROVIDER_MOCK.equals(provider)
+                        ? "Virtual Try-On Mock"
+                        : "Replicate IDM-VTON AI";
+                aiCompositedResultUrl = replicateClientService.runVirtualTryOn(
+                        humanDataUri,
+                        targetGarmentUrl,
+                        "upper_body",
+                        targetDescription
+                );
+            }
         } catch (Exception e) {
-            log.error("[Try-On Diagnostic Error]: {}", e.getMessage());
+            log.error("[Try-On Diagnostic Error ({})]: {}", provider, e.getMessage());
             throw new ReplicateApiException(e.getMessage(), e);
         }
 
         // Construct 4 Angle Views
         Map<String, TryOnResponse.AngleDetail> angles = new LinkedHashMap<>();
         angles.put("front", TryOnResponse.AngleDetail.builder()
-                .title("Front View (Replicate IDM-VTON AI Generated)")
+                .title("Front View (" + providerLabel + " Generated)")
                 .url(aiCompositedResultUrl)
                 .userUrl(frontImgFileUrl)
                 .isAiGenerated(true)
@@ -169,7 +195,7 @@ public class TryOnService {
                         .armSleeveLength("94% Accurate")
                         .build())
                 .angles(angles)
-                .fitSummaryNote("Photorealistic garment transfer generated via Replicate IDM-VTON AI model. Output: " + aiCompositedResultUrl)
+                .fitSummaryNote("Photorealistic garment transfer generated via " + providerLabel + " model.")
                 .build();
     }
 

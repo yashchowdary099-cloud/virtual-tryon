@@ -25,7 +25,33 @@ public class SafeHttpFetcher {
 
     public record FetchResult(String html, URI finalUrl) {}
 
+    public record DownloadedBytes(byte[] bytes, String contentType, URI finalUrl) {}
+
     public FetchResult fetch(String rawUrl, UrlSafety.Policy policy) throws IOException, InterruptedException {
+        DownloadedBytes downloaded = fetchBytes(
+                rawUrl,
+                policy,
+                MAX_BYTES,
+                "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Product site returned HTTP "
+        );
+        return new FetchResult(new String(downloaded.bytes(), StandardCharsets.UTF_8), downloaded.finalUrl());
+    }
+
+    /**
+     * Downloads raw response bytes with hop-by-hop SSRF validation on every redirect.
+     */
+    public DownloadedBytes fetchBytes(String rawUrl, UrlSafety.Policy policy, int maxBytes)
+            throws IOException, InterruptedException {
+        return fetchBytes(rawUrl, policy, maxBytes, "image/*,*/*;q=0.8", "Remote image server returned HTTP ");
+    }
+
+    private DownloadedBytes fetchBytes(
+            String rawUrl,
+            UrlSafety.Policy policy,
+            int maxBytes,
+            String acceptHeader,
+            String errorPrefix) throws IOException, InterruptedException {
         String current = rawUrl;
         for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
             UrlSafety.Result check = UrlSafety.check(current, policy);
@@ -37,7 +63,7 @@ public class SafeHttpFetcher {
             HttpRequest req = HttpRequest.newBuilder(uri)
                     .timeout(TIMEOUT)
                     .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-                    .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+                    .header("Accept", acceptHeader)
                     .header("Accept-Language", "en-US,en;q=0.9")
                     .GET()
                     .build();
@@ -55,12 +81,13 @@ public class SafeHttpFetcher {
 
             if (status < 200 || status >= 300) {
                 resp.body().close();
-                throw new IllegalArgumentException("Product site returned HTTP " + status);
+                throw new IllegalArgumentException(errorPrefix + status);
             }
 
+            String contentType = resp.headers().firstValue("content-type").orElse("application/octet-stream");
             try (InputStream in = resp.body()) {
-                byte[] bytes = in.readNBytes(MAX_BYTES);
-                return new FetchResult(new String(bytes, StandardCharsets.UTF_8), uri);
+                byte[] bytes = in.readNBytes(maxBytes);
+                return new DownloadedBytes(bytes, contentType, uri);
             }
         }
         throw new IllegalArgumentException("Too many redirects encountered while fetching product link.");

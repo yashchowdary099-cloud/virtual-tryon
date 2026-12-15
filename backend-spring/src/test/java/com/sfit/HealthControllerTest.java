@@ -9,7 +9,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "sfit.dotenv.enabled=false",
+        "huggingface.api.token=hf_test_token_9999",
+        "replicate.api.token="
+})
 @AutoConfigureMockMvc
 class HealthControllerTest {
 
@@ -22,6 +26,9 @@ class HealthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("online"))
                 .andExpect(jsonPath("$.app").value("SFit Virtual Try-On & AI Assistant API"))
+                .andExpect(jsonPath("$.activeTryOnProvider").value("HUGGINGFACE"))
+                .andExpect(jsonPath("$.huggingFaceApiTokenStatus").value("Valid Format Loaded"))
+                .andExpect(jsonPath("$.huggingFaceTokenMasked").value("hf_te...9999"))
                 .andExpect(jsonPath("$.replicateApiTokenStatus").exists())
                 .andExpect(jsonPath("$.replicateTokenMasked").exists());
     }

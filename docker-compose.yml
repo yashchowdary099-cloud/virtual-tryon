@@ -30,6 +30,8 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-sfit_local_dev_pw}
       JWT_SECRET: ${JWT_SECRET:-change-this-in-production-to-a-32-char-secret}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080,http://localhost:5173}
+      TRYON_PROVIDER: ${TRYON_PROVIDER:-auto}
+      HF_TOKEN: ${HF_TOKEN:-}
       REPLICATE_API_TOKEN: ${REPLICATE_API_TOKEN:-}
       TRYON_MOCK_ENABLED: ${TRYON_MOCK_ENABLED:-false}
     ports:

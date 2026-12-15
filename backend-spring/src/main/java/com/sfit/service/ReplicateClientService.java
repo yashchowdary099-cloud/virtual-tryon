@@ -1,11 +1,13 @@
 package com.sfit.service;
 
+import com.sfit.config.TryOnTokenResolver;
 import com.sfit.dto.tryon.ReplicateInput;
 import com.sfit.dto.tryon.ReplicatePredictionRequest;
 import com.sfit.dto.tryon.ReplicatePredictionResponse;
 import com.sfit.exception.ReplicateApiException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -20,6 +22,7 @@ public class ReplicateClientService {
 
     private static final Logger log = LoggerFactory.getLogger(ReplicateClientService.class);
     private final WebClient webClient;
+    private final TryOnTokenResolver tokenResolver;
 
     @Value("${replicate.api.token:}")
     private String replicateApiToken;
@@ -34,7 +37,13 @@ public class ReplicateClientService {
     private boolean mockEnabled;
 
     public ReplicateClientService(WebClient webClient) {
+        this(webClient, null);
+    }
+
+    @Autowired
+    public ReplicateClientService(WebClient webClient, TryOnTokenResolver tokenResolver) {
         this.webClient = webClient;
+        this.tokenResolver = tokenResolver;
     }
 
     public String runVirtualTryOn(String humanImageBase64, String garmentImageUrl, String category, String garmentDescription) {
@@ -45,16 +54,21 @@ public class ReplicateClientService {
                     : "https://pngimg.com/uploads/dress_shirt/dress_shirt_PNG8117.png";
         }
         log.info("=================== [REPLICATE AI DIAGNOSTIC START] ===================");
-        
+
+        String effectiveToken = (replicateApiToken != null && !replicateApiToken.isBlank())
+                ? replicateApiToken.trim()
+                : (tokenResolver != null ? tokenResolver.getReplicateToken() : "");
+
         // 1. Confirm API Token
-        if (replicateApiToken == null || replicateApiToken.isBlank() || replicateApiToken.contains("your_replicate")) {
-            log.error("❌ Token Status: MISSING OR PLACEHOLDER");
-            throw new ReplicateApiException("REPLICATE_API_TOKEN is missing or set to placeholder in application.properties");
+        if (effectiveToken.isBlank() || effectiveToken.contains("your_replicate")) {
+            log.error("Try-On AI Token Status: MISSING OR PLACEHOLDER (neither HF_TOKEN nor REPLICATE_API_TOKEN configured)");
+            throw new ReplicateApiException(
+                    "Virtual try-on AI token is missing: configure HF_TOKEN (Hugging Face) or REPLICATE_API_TOKEN (Replicate), or enable TRYON_MOCK_ENABLED=true.");
         }
 
-        String maskedToken = replicateApiToken.substring(0, Math.min(5, replicateApiToken.length())) + "..." + 
-                (replicateApiToken.length() > 4 ? replicateApiToken.substring(replicateApiToken.length() - 4) : "");
-        log.info("✅ Loaded Token (Masked): {}", maskedToken);
+        String maskedToken = effectiveToken.substring(0, Math.min(5, effectiveToken.length())) + "..." +
+                (effectiveToken.length() > 4 ? effectiveToken.substring(effectiveToken.length() - 4) : "");
+        log.info("Loaded Replicate Token (Masked): {}", maskedToken);
         log.info("Target Model Endpoint: {}", modelEndpoint);
 
         // 2. Build Request Payload
@@ -76,7 +90,7 @@ public class ReplicateClientService {
         try {
             initialResponse = webClient.post()
                     .uri(modelEndpoint)
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + replicateApiToken.trim())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + effectiveToken)
                     .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                     .bodyValue(requestPayload)
                     .retrieve()
@@ -117,7 +131,7 @@ public class ReplicateClientService {
             try {
                 pollResponse = webClient.get()
                         .uri(pollUrl)
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + replicateApiToken.trim())
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + effectiveToken)
                         .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                         .retrieve()
                         .bodyToMono(ReplicatePredictionResponse.class)

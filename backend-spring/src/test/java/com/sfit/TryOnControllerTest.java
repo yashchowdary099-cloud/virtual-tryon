@@ -14,7 +14,11 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "sfit.dotenv.enabled=false",
+        "huggingface.api.token=",
+        "replicate.api.mock-enabled=false"
+})
 @AutoConfigureMockMvc
 class TryOnControllerTest {
 
