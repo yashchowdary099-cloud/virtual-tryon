@@ -37,51 +37,30 @@
 
 ```text
 virtual tryon/
-├── backend/
-│   ├── data/
-│   │   └── products.json          # Myntra Men's Shirts & Women's Tops catalog
-│   ├── routes/
-│   │   ├── checkout.js            # POST /api/checkout (GST calculation & receipts)
-│   │   ├── products.js            # GET /api/products
-│   │   ├── tryOn.js               # POST /api/try-on (Multi-part image fitting API)
-│   │   └── chatbot.js             # POST /api/chatbot (AI Assistant intent engine)
-│   └── server.js                  # Express backend entry point (Port 5000)
-└── frontend/
-    ├── src/
-    │   ├── api/
-    │   │   ├── index.js           # REST API client
-    │   │   └── chatbot.js         # Chatbot REST API client
-    │   ├── components/
-    │   │   ├── AngleViewer.jsx    # 3D Pose Mesh & Wearing Viewport
-    │   │   ├── ChatbotWidget.jsx  # Floating chat button & slide-up panel
-    │   │   ├── ChatMessage.jsx    # Message bubble with embedded cards & suggestion chips
-    │   │   ├── CmMeasurementForm.jsx # Centimeter measurement input form
-    │   │   ├── Navbar.jsx         # SFit Header navigation & logo
-    │   │   └── ProductCard.jsx    # Catalog product card with ₹ prices & discounts
-    │   ├── context/
-    │   │   ├── ChatContext.jsx    # Chatbot session message history & open state
-    │   │   └── TryOnContext.jsx   # Global application state (cart, images, measurements)
-    │   ├── pages/
-    │   │   ├── BodyCapture.jsx    # 4-angle posture capture page
-    │   │   ├── Catalog.jsx        # Floating hero banner & garment catalog
-    │   │   ├── Checkout.jsx       # INR Payment & GST receipt page
-    │   │   ├── FitResult.jsx      # 3D fitting results & CM size metrics
-    │   │   └── FittingProcess.jsx # Processing pipeline animation
-    │   └── App.jsx                # Main React router entry point
-    └── package.json
+├── backend-spring/                # Spring Boot API (Render + Neon PostgreSQL)
+│   ├── src/main/java/com/sfit/    # Controllers, Services, Security, Garment extractor
+│   ├── src/main/resources/        # application*.properties & products.json
+│   └── Dockerfile                 # Multi-stage Render / Docker container build
+├── frontend/                      # React + Vite UI (Vercel)
+│   ├── public/sfit-logo.svg       # SFit browser tab icon
+│   └── src/
+│       ├── components/            # Navbar, ProgressStepper, AngleViewer, ChatbotWidget
+│       └── pages/                 # Catalog, BodyCapture, FittingProcess, FitResult
+├── e2e/                           # Playwright end-to-end & Axe accessibility suite
+├── performance/                   # Concurrent HTTP load benchmark (load-test.mjs / k6)
+└── render.yaml                    # Render Web Service Blueprint
 ```
 
 ---
 
-## 🚀 How to Run in VS Code
+## 🚀 How to Run Locally
 
-### 1. Start the Backend Server (Terminal 1)
+### 1. Start the Spring Boot Backend (Terminal 1)
 ```powershell
-cd backend
-npm install
-npm start
+cd backend-spring
+.\mvnw.cmd spring-boot:run
 ```
-*Backend runs on `http://localhost:5000`*
+*Backend runs on `http://localhost:5000` (reads `HF_TOKEN` from `backend-spring/.env` or environment variables; set `$env:TRYON_MOCK_ENABLED="true"` for offline mock mode).*
 
 ### 2. Start the Frontend App (Terminal 2)
 ```powershell

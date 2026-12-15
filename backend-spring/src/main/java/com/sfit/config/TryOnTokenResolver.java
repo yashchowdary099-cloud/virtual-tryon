@@ -40,7 +40,7 @@ public class TryOnTokenResolver {
             @Value("${replicate.api.token:}") String configuredReplicateToken,
             @Value("${replicate.api.mock-enabled:false}") boolean mockEnabled,
             @Value("${sfit.dotenv.enabled:true}") boolean dotenvEnabled,
-            @Value("${sfit.dotenv.paths:.env,../backend/.env,backend/.env}") String dotenvPathsCsv) {
+            @Value("${sfit.dotenv.paths:.env,backend-spring/.env}") String dotenvPathsCsv) {
         this.configuredProvider = configuredProvider != null ? configuredProvider.trim() : "auto";
         this.configuredHfToken = normalizeToken(configuredHfToken);
         this.configuredReplicateToken = normalizeToken(configuredReplicateToken);
@@ -143,6 +143,9 @@ public class TryOnTokenResolver {
             List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
             for (String rawLine : lines) {
                 String line = rawLine.trim();
+                if (!line.isEmpty() && line.charAt(0) == '\uFEFF') {
+                    line = line.substring(1).trim();
+                }
                 if (line.isEmpty() || line.startsWith("#")) {
                     continue;
                 }

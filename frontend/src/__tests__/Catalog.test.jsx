@@ -5,7 +5,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Catalog from '../pages/Catalog';
 import { TryOnProvider } from '../context/TryOnContext';
-import { AuthProvider } from '../context/AuthContext';
 import { expectNoA11yViolations } from '../test/setup';
 import * as api from '../api';
 
@@ -57,11 +56,9 @@ describe('Catalog Page', () => {
     const user = userEvent.setup();
     const { container } = render(
       <MemoryRouter>
-        <AuthProvider>
-          <TryOnProvider>
-            <Catalog />
-          </TryOnProvider>
-        </AuthProvider>
+        <TryOnProvider>
+          <Catalog />
+        </TryOnProvider>
       </MemoryRouter>
     );
 

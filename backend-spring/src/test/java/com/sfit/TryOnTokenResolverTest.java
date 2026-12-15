@@ -17,7 +17,7 @@ class TryOnTokenResolverTest {
     @Test
     void prefersHuggingFaceWhenHfTokenLoadedFromDotenv() throws Exception {
         Path envFile = tempDir.resolve(".env");
-        Files.writeString(envFile, "HF_TOKEN=\"hf_example_token_123456\" # demo comment\n");
+        Files.writeString(envFile, "\uFEFFHF_TOKEN=\"hf_example_token_123456\" # demo comment\n");
 
         TryOnTokenResolver resolver = new TryOnTokenResolver(
                 "auto",

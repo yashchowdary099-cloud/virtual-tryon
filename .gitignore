@@ -4,6 +4,7 @@ node_modules/
 
 # Build & Output
 dist/
+.dist/
 build/
 coverage/
 target/
@@ -21,8 +22,6 @@ e2e/.backend.log
 .env.production
 
 # Backend Uploads
-backend/uploads/*
-!backend/uploads/.gitkeep
 backend-spring/uploads/*
 !backend-spring/uploads/.gitkeep
 
