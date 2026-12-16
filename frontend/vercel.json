@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/sfit.ppt",
+      "destination": "/sfit.pptx"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
